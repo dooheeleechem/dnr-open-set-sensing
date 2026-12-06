@@ -49,7 +49,7 @@ for k,v in S1.items():
             label=k.replace("_"," "),zorder=3)
 ax.set_xlabel("Target batch (source = batch 1)",fontsize=FS_AXIS)
 ax.set_ylabel("Open-set recognition performance (%)",fontsize=FS_AXIS)
-ax.set_xticks(batches); ax.set_ylim(40,132)
+ax.set_xticks(batches); ax.set_ylim(40,132); ax.set_yticks([40,50,60,70,80,90,100])
 ax.set_title("Setting 1: time interval grows with batch index",fontsize=FS_AXIS,pad=6)
 
 ax2=ax.twinx()
@@ -57,8 +57,8 @@ ax2.plot(batches,[OPENNESS]*9,lw=3.2,color=BROWN,ls=(0,(6,3)),zorder=3)
 ax2.set_ylabel("Openness (%)",fontsize=FS_AXIS,color=BROWN)
 ax2.set_ylim(0,92); ax2.tick_params(labelsize=FS_TICK,colors=BROWN)
 ax2.spines["top"].set_visible(False); ax2.spines["right"].set_color(BROWN)
-ax2.text(2.15,OPENNESS+1.6,"openness = 10.56 %, constant across every split",
-    fontsize=FS_ANN-1,color=BROWN,va="bottom",ha="left")
+ax2.text(2.15,OPENNESS-1.6,"openness = 10.56% on every split",
+    fontsize=FS_ANN-1,color=BROWN,va="top",ha="left")
 ax.legend(fontsize=FS_LEG-3,loc="upper left",frameon=False,ncol=2,
           columnspacing=1.2,handlelength=2.0)
 
@@ -76,7 +76,7 @@ for i,(name,D) in enumerate([("Setting 1",S1),("Setting 2",S2)]):
     ax.text(i+1.29,m,f"mean {m:.1f}",fontsize=FS_ANN,va="center",
             ha="left",color=INK)
 lo,hi=min(allv),max(allv)
-ax.set_xlim(0.50,2.95); ax.set_ylim(40,124)
+ax.set_xlim(0.50,2.95); ax.set_ylim(40,124); ax.set_yticks([40,50,60,70,80,90,100])
 ax.set_xticks([1,2]); ax.set_xticklabels(["Setting 1\n(batch 1 → K)","Setting 2\n(batch K → K+1)"])
 ax.set_ylabel("Open-set recognition performance (%)",fontsize=FS_AXIS)
 ax.set_title("Every point below has the same openness",fontsize=FS_AXIS,pad=6)
@@ -86,8 +86,8 @@ ax.text(0.58,(lo+hi)/2,f"{hi-lo:.1f} points",rotation=90,fontsize=FS_ANN+1,
         color=RED,ha="right",va="center",fontweight="bold")
 box=dict(boxstyle="round,pad=0.45",facecolor="white",edgecolor="#333333",lw=1.1)
 ax.text(0.5,0.975,
-    "72 reported values, openness = 10.56 % for all of them\n"
-    f"observed range {lo:.2f} to {hi:.2f} %",
+    "72 reported values, openness = 10.56% for all of them\n"
+    f"observed range {lo:.2f} to {hi:.2f}%",
     transform=ax.transAxes,fontsize=FS_ANN-2,ha="center",va="top",bbox=box)
 ax.legend(fontsize=FS_LEG-3,loc="lower right",frameon=False,ncol=2,columnspacing=1.0)
 

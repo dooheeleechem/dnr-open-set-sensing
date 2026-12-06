@@ -1,0 +1,212 @@
+{
+  "primary": {
+    "n_splits": 95,
+    "rho_DNR": -0.723,
+    "rho_d_drift": -0.392,
+    "delta_batch_pair_clusters": {
+      "observed": 0.331,
+      "ci": [
+        0.143,
+        0.525
+      ],
+      "frac_resamples_positive": 1.0,
+      "n_resamples": 2000
+    },
+    "delta_analyte_clusters": {
+      "observed": 0.331,
+      "ci": [
+        0.18,
+        0.4
+      ],
+      "frac_resamples_positive": 1.0,
+      "n_resamples": 2000
+    },
+    "delta_union_ci": [
+      0.143,
+      0.525
+    ],
+    "delta_MMD_ratio_minus_magnitude": {
+      "batch_pair_clusters": {
+        "observed": 0.231,
+        "ci": [
+          0.1,
+          0.422
+        ],
+        "frac_resamples_positive": 1.0,
+        "n_resamples": 2000
+      },
+      "analyte_clusters": {
+        "observed": 0.231,
+        "ci": [
+          0.066,
+          0.344
+        ],
+        "frac_resamples_positive": 0.998,
+        "n_resamples": 2000
+      },
+      "union_ci": [
+        0.066,
+        0.422
+      ]
+    }
+  },
+  "twin": {
+    "n_splits": 80,
+    "rho_DNR": -0.746,
+    "rho_d_drift": -0.429,
+    "delta_board_pair_clusters": {
+      "observed": 0.317,
+      "ci": [
+        0.061,
+        0.586
+      ],
+      "frac_resamples_positive": 0.994,
+      "n_resamples": 2000
+    },
+    "delta_analyte_clusters": {
+      "observed": 0.317,
+      "ci": [
+        -0.163,
+        0.476
+      ],
+      "frac_resamples_positive": 0.956,
+      "n_resamples": 2000
+    },
+    "delta_union_ci": [
+      -0.163,
+      0.586
+    ],
+    "intervals_by_resampling_unit": {
+      "DNR_maha|maha": {
+        "rho": -0.746,
+        "ci_board_pair": [
+          -0.826,
+          -0.657
+        ],
+        "ci_analyte": [
+          -0.811,
+          -0.417
+        ]
+      },
+      "d_drift|maha": {
+        "rho": -0.429,
+        "ci_board_pair": [
+          -0.636,
+          -0.207
+        ],
+        "ci_analyte": [
+          -0.756,
+          -0.219
+        ]
+      },
+      "d_novel|maha": {
+        "rho": -0.017,
+        "ci_board_pair": [
+          -0.332,
+          0.356
+        ],
+        "ci_analyte": [
+          -0.357,
+          0.21
+        ]
+      },
+      "DNR_maha|knn": {
+        "rho": -0.644,
+        "ci_board_pair": [
+          -0.744,
+          -0.53
+        ],
+        "ci_analyte": [
+          -0.806,
+          -0.191
+        ]
+      },
+      "d_drift|knn": {
+        "rho": -0.43,
+        "ci_board_pair": [
+          -0.599,
+          -0.19
+        ],
+        "ci_analyte": [
+          -0.746,
+          -0.009
+        ]
+      },
+      "d_novel|knn": {
+        "rho": -0.081,
+        "ci_board_pair": [
+          -0.322,
+          0.27
+        ],
+        "ci_analyte": [
+          -0.492,
+          0.33
+        ]
+      },
+      "DNR_maha|msp": {
+        "rho": 0.447,
+        "ci_board_pair": [
+          0.251,
+          0.642
+        ],
+        "ci_analyte": [
+          -0.335,
+          0.616
+        ]
+      },
+      "d_drift|msp": {
+        "rho": -0.149,
+        "ci_board_pair": [
+          -0.275,
+          -0.042
+        ],
+        "ci_analyte": [
+          -0.472,
+          0.308
+        ]
+      },
+      "d_novel|msp": {
+        "rho": -0.447,
+        "ci_board_pair": [
+          -0.605,
+          -0.332
+        ],
+        "ci_analyte": [
+          -0.616,
+          -0.046
+        ]
+      }
+    },
+    "leave_one_board_out": {
+      "without_board_1": {
+        "n_splits": 48,
+        "rho_DNR": -0.716,
+        "rho_d_drift": -0.553
+      },
+      "without_board_2": {
+        "n_splits": 48,
+        "rho_DNR": -0.694,
+        "rho_d_drift": -0.478
+      },
+      "without_board_3": {
+        "n_splits": 48,
+        "rho_DNR": -0.821,
+        "rho_d_drift": -0.427
+      },
+      "without_board_4": {
+        "n_splits": 48,
+        "rho_DNR": -0.724,
+        "rho_d_drift": -0.507
+      },
+      "without_board_5": {
+        "n_splits": 48,
+        "rho_DNR": -0.806,
+        "rho_d_drift": -0.174
+      }
+    },
+    "leave_one_board_out_range": [
+      -0.821,
+      -0.694
+    ]
+  }
+}

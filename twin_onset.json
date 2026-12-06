@@ -1,0 +1,10 @@
+{
+  "n_recordings": 640,
+  "grid_step_s": 0.5,
+  "rise_10pct_s": 55.0,
+  "rise_50pct_s": 61.0,
+  "peak_s": 141.0,
+  "fall_to_90pct_s": 160.0,
+  "signal_at_50s_rel_peak": 0.04,
+  "signal_at_150s_rel_peak": 0.998
+}

@@ -1,0 +1,60 @@
+{
+  "n_splits": 95,
+  "subsample_per_side": 250,
+  "bandwidth_ratio_drift_over_novel": {
+    "min": 0.29182058002499417,
+    "median": 0.9708972494108665,
+    "max": 1.8881119666355515
+  },
+  "reported_MMD_ratio": {
+    "rho_with_AUROC_maha": -0.4923012318029116,
+    "min_numerator": 0.0241876108434453,
+    "min_denominator": 0.0921515916958858,
+    "n_negative_numerator": 0,
+    "n_negative_denominator": 0
+  },
+  "unbiased_per_pair": {
+    "n_negative_numerator": 0,
+    "n_negative_denominator": 0,
+    "min_numerator": 0.027205503590965296,
+    "min_denominator": 0.09160782335900175,
+    "max_numerator": 0.4446292796928938,
+    "max_denominator": 1.3243836400831515,
+    "rho_ratio_with_AUROC_maha": -0.5022676371780516,
+    "rho_magnitude_with_AUROC_maha": -0.2789193729003359,
+    "rho_ratio_vs_reported_ratio": 0.991097424412094
+  },
+  "unbiased_common": {
+    "n_negative_numerator": 0,
+    "n_negative_denominator": 0,
+    "min_numerator": 0.023654614387256467,
+    "min_denominator": 0.0938968515230223,
+    "max_numerator": 0.4568849781218388,
+    "max_denominator": 1.2249743527140553,
+    "rho_ratio_with_AUROC_maha": -0.6915593505039194,
+    "rho_magnitude_with_AUROC_maha": -0.39330907054871217,
+    "rho_ratio_vs_reported_ratio": 0.9138997760358343
+  },
+  "biased_per_pair": {
+    "n_negative_numerator": 0,
+    "n_negative_denominator": 0,
+    "min_numerator": 0.030623285141696988,
+    "min_denominator": 0.11243571631694615,
+    "max_numerator": 0.44764808362591524,
+    "max_denominator": 1.3262429808161023,
+    "rho_ratio_with_AUROC_maha": -0.5079367301231803,
+    "rho_magnitude_with_AUROC_maha": -0.2801791713325868,
+    "rho_ratio_vs_reported_ratio": 0.9896416573348266
+  },
+  "biased_common": {
+    "n_negative_numerator": 0,
+    "n_negative_denominator": 0,
+    "min_numerator": 0.026452297842469275,
+    "min_denominator": 0.09831200946395602,
+    "max_numerator": 0.46004988968501725,
+    "max_denominator": 1.226503078809981,
+    "rho_ratio_with_AUROC_maha": -0.694568868980963,
+    "rho_magnitude_with_AUROC_maha": -0.3949048152295633,
+    "rho_ratio_vs_reported_ratio": 0.9090425531914894
+  }
+}

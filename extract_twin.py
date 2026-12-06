@@ -3,10 +3,11 @@
 Each recording is a 600 s, 100 Hz acquisition from an eight-sensor metal-oxide
 array. The acquisition protocol of Fonollosa et al. 2016 is 50 s of carrier air,
 100 s of the gas mixture and 450 s of purging, so the gas is admitted at 50 s and
-withdrawn at 150 s. Averaging the normalized array response of 120 randomly
-chosen recordings on a common time grid puts the onset of the rise at 54.5 s and
-the peak at 136.5 s, consistent with that protocol once sensor lag is allowed
-for.
+withdrawn at 150 s. check_twin_onset.py verifies those instants against the
+recordings: averaged over all 640 recordings on a common 0.5 s grid, the
+normalized array response reaches 10% of its maximum at 55.0 s, is still at
+99.8% of the maximum at 150 s and has fallen to 90% of it by 160.0 s, consistent
+with that protocol once sensor lag is allowed for.
 
 The eight features per sensor follow Vergara et al. 2012, the definition used
 to build the drift dataset analyzed in the main text, so that the two datasets

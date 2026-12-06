@@ -30,7 +30,7 @@ ax.set_xticks(range(len(order))); ax.set_xticklabels(labels,fontsize=FS_TK,rotat
 ax.set_yticks(range(6)); ax.set_yticklabels(gases,fontsize=FS_TK)
 ax.set_xlabel("Source $\\rightarrow$ target batch",fontsize=FS_AX)
 ax.set_ylabel("Withheld (unknown) analyte",fontsize=FS_AX)
-ax.set_title("DNR varies by two orders of magnitude across splits that share one openness value",
+ax.set_title("DNR varies by two orders of magnitude across splits described by only two openness values",
              fontsize=FS_AX,pad=42)
 for i in range(len(order)):
     for j in range(6):

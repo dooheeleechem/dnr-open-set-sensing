@@ -1,4 +1,5 @@
 import matplotlib; matplotlib.use("Agg")
+import matplotlib.ticker
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd, json
 
@@ -14,7 +15,9 @@ FS_LAB,FS_AX,FS_TK,FS_LG,FS_AN,FS_BAR = 28,16,15,15,14,12
 plt.rcParams.update({"font.family":"sans-serif","font.sans-serif":["Arial","DejaVu Sans"]})
 
 fig,ax = plt.subplots(2,2,figsize=(13,6.5),dpi=200)
-plt.subplots_adjust(hspace=0.90,wspace=0.44,top=0.855,bottom=0.10,left=0.085,right=0.99)
+plt.subplots_adjust(hspace=1.05,wspace=0.62,top=0.84,bottom=0.10,left=0.09,right=0.99)
+MINUS="\u2212"
+def sg(v,fmt="{:+.3f}"): return fmt.format(v).replace("-",MINUS)
 
 def style(a):
     a.set_facecolor("white"); a.grid(True,color="#DDDDDD",ls="--",lw=0.6,zorder=0)
@@ -22,7 +25,7 @@ def style(a):
     for s in ("top","right"): a.spines[s].set_visible(False)
     a.tick_params(labelsize=FS_TK)
 def lab(a,s):
-    a.text(0.0,1.40,s,transform=a.transAxes,fontsize=FS_LAB,fontweight="bold",
+    a.text(0.0,1.36,s,transform=a.transAxes,fontsize=FS_LAB,fontweight="bold",
            ha="left",va="bottom",clip_on=False,color=INK)
 
 # ---------------- (A) twin scatter ----------------
@@ -31,29 +34,32 @@ for g,c,m in [("CO",RED,"o"),("Ethanol",ORANGE,"s"),("Ethylene",TEAL,"^"),("Meth
     s=t[t.unknown_name==g]
     a.scatter(s.DNR_maha,s.AUROC_maha,s=85,color=c,marker=m,alpha=0.85,
               edgecolor="white",lw=0.8,label=f"{g} withheld",zorder=3)
-a.set_xscale("log"); a.set_xlim(0.25,4.4); a.set_ylim(-0.03,1.85)
-a.axvline(1,color=INK,ls="--",lw=1.8,zorder=2,label="magnitude crossover")
-a.axvline(TX["breakpoint_DNR"],color=ORANGE,ls="-.",lw=1.8,zorder=2,
-          label=f"fitted breakpoint ({TX['breakpoint_DNR']:.2f})")
-a.axhline(0.5,color=BROWN,ls=":",lw=1.8,zorder=2,label="chance")
+a.set_xscale("log"); a.set_xlim(0.25,4.4); a.set_ylim(-0.03,1.21)
+BP=TX["breakpoint_DNR"]
+a.axvline(1,ymin=0.31,color=INK,ls="--",lw=1.8,zorder=2)      # clipped above the legend
+a.axvline(BP,ymin=0.31,color=ORANGE,ls="-.",lw=1.8,zorder=2)
+a.axhline(0.5,color=BROWN,ls=":",lw=1.8,zorder=2)
+a.text(BP*0.93,1.12,f"breakpoint ({BP:.2f})",fontsize=FS_AN-4,color=ORANGE,ha="right",va="center")
+a.text(1.06,1.12,"crossover (DNR = 1)",fontsize=FS_AN-4,color=INK,ha="left",va="center")
+a.text(4.3,0.52,"chance",fontsize=FS_AN-4,color=BROWN,ha="right",va="bottom")
 a.set_yticks([0,0.2,0.4,0.6,0.8,1.0])
+a.set_xticks([0.3,0.5,1,2,4]); a.set_xticklabels(["0.3","0.5","1","2","4"])
+a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 a.set_xlabel("DNR  (Mahalanobis, log scale)",fontsize=FS_AX)
 a.set_ylabel("Open-set AUROC",fontsize=FS_AX)
-a.set_title("Twin arrays: the association reappears\nunder unit-to-unit shift",fontsize=FS_AX,pad=6)
-a.text(0.02,0.02,f"Spearman $\\rho$ = {TW['correlations']['DNR_maha|maha']['rho']:.3f}"
-                 f"   (n = {TW['n_splits']})",transform=a.transAxes,
-       fontsize=FS_AN-1,ha="left",va="bottom",
-       bbox=dict(boxstyle="round,pad=0.4",fc="white",ec="#333333",lw=1.0))
-a.legend(fontsize=FS_LG-4,loc="upper left",frameon=False,ncol=2,columnspacing=1.0,
-         handlelength=1.8,labelspacing=0.25)
+a.set_title("Twin arrays: the association reappears\n"
+            f"(board shift; Spearman $\\rho$ = {sg(TW['correlations']['DNR_maha|maha']['rho'],'{:.3f}')}, "
+            f"n = {TW['n_splits']})",fontsize=FS_AX,pad=6)
+a.legend(fontsize=FS_LG-5,loc="lower left",frameon=False,ncol=2,
+         columnspacing=1.0,handlelength=1.2,labelspacing=0.15,borderaxespad=0.3)
 
 # ---------------- (B) descriptors, both datasets ----------------
 a=ax[0,1]; style(a)
 rows=[("DNR (Mahalanobis)","DNR_maha","DNR_maha"),
       ("DNR (energy)","DNR_energy","DNR_energy"),
       ("DNR (Euclidean)","DNR_euclid","DNR_euclid"),
-      ("$d_{drift}$ alone","d_drift_maha","d_drift"),
-      ("$d_{novel}$ alone","d_novel_maha","d_novel")]
+      ("$d_{\\mathrm{drift}}$ alone","d_drift_maha","d_drift"),
+      ("$d_{\\mathrm{novel}}$ alone","d_novel_maha","d_novel")]
 y=np.arange(len(rows)); h=0.36
 series={}
 for off,col,src,lb in [(-h/2,RED,"drift","Drift dataset (n = 95)"),
@@ -67,16 +73,17 @@ for off,col,src,lb in [(-h/2,RED,"drift","Drift dataset (n = 95)"),
            xerr=np.array([lo_,hi_]),error_kw=dict(ecolor=INK,elinewidth=1.2,capsize=3,alpha=0.9))
     series[src]=(vs,lo_,hi_)
 # one label per row: drift / twin, placed clear of every whisker
-LBLX = -1.92
+LBLX = -2.06
 for i in range(len(rows)):
-    a.text(LBLX,y[i],f"{series['drift'][0][i]:+.2f} / {series['twin'][0][i]:+.2f}",
-           va="center",ha="left",fontsize=FS_BAR,color=INK)
+    a.text(LBLX,y[i],f"{sg(series['drift'][0][i])} / {sg(series['twin'][0][i])}",
+           va="center",ha="left",fontsize=FS_BAR-1,color=INK)
 a.axvline(0,color=INK,lw=1.2,zorder=2)
 a.set_yticks(y); a.set_yticklabels([r[0] for r in rows],fontsize=FS_TK-1)
-a.set_xlim(-2.00,1.45); a.set_ylim(5.05,-0.85)
+a.set_xlim(-2.12,1.45); a.set_ylim(5.05,-0.85)
+a.set_xticks([-2,-1.5,-1,-0.5,0,0.5,1])
 a.set_xlabel("Spearman $\\rho$ with open-set AUROC\n(cluster bootstrap CI)",fontsize=FS_AX)
-a.set_title("The ratio outranks the magnitudes\non both datasets",fontsize=FS_AX,pad=6)
-a.legend(fontsize=FS_LG-3,loc="upper right",frameon=False)
+a.set_title("The ratio ranks above either magnitude\non both datasets",fontsize=FS_AX,pad=6)
+a.legend(fontsize=FS_LG-4,loc="upper right",frameon=False)
 
 # ---------------- (C) detector specificity ----------------
 a=ax[1,0]; style(a)
@@ -91,12 +98,13 @@ for off,col,src,lb in [(-w/2,RED,"drift","Drift dataset"),(+w/2,TEAL,"twin","Twi
         vs.append(r["rho"]); lo_.append(r["rho"]-lo); hi_.append(hi-r["rho"])
     a.bar(x+off,vs,w,color=col,zorder=3,label=lb,
           yerr=np.array([lo_,hi_]),error_kw=dict(ecolor=INK,elinewidth=1.2,capsize=3,alpha=0.9))
+    stag = 0.0 if src=="drift" else 0.115   # twin labels one line further out
     for i,v in enumerate(vs):
-        yy = v-lo_[i]-0.075 if v<0 else v+hi_[i]+0.045
-        a.text(x[i]+off,yy,f"{v:+.2f}",ha="center",va="center",fontsize=FS_BAR,color=INK)
+        yy = v-lo_[i]-0.075-stag if v<0 else v+hi_[i]+0.045+stag
+        a.text(x[i]+off,yy,sg(v),ha="center",va="center",fontsize=FS_BAR-1,color=INK)
 a.axhline(0,color=INK,lw=1.2,zorder=2)
 a.set_xticks(x); a.set_xticklabels([d[0] for d in dets])
-a.set_ylim(-1.12,1.10)
+a.set_ylim(-1.25,1.18)
 a.set_ylabel("Spearman $\\rho$  (DNR vs AUROC)",fontsize=FS_AX)
 a.set_xlabel("Novelty score",fontsize=FS_AX)
 a.set_title("DNR predicts distance-based scores;\nconfidence moves the other way",
@@ -114,7 +122,7 @@ bars=[("unconditional  (n = 95)",CC["Q2"]["unconditional"],GREY),
 yy=np.arange(len(bars))
 a.barh(yy,[abs(b[1]) for b in bars],color=[b[2] for b in bars],height=0.62,zorder=3)
 for i,b in enumerate(bars):
-    a.text(abs(b[1])+0.018,i,f"{b[1]:.3f}",va="center",fontsize=FS_BAR,color=INK)
+    a.text(abs(b[1])+0.018,i,f"{abs(b[1]):.3f}",va="center",fontsize=FS_BAR,color=INK)
 a.set_yticks(yy); a.set_yticklabels([b[0] for b in bars],fontsize=FS_TK-1)
 a.set_ylim(5.7,-0.7); a.set_xlim(0,1.15)
 a.set_xlabel("|Spearman $\\rho$| between DNR\nand open-set AUROC",fontsize=FS_AX)
