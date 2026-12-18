@@ -45,6 +45,7 @@ python analysis_twin.py      # replication on 80 board-pair splits
 python analysis_twin_extra.py  # twin breakpoint and feature sanity checks
 python analysis_paired_boot.py   # paired |rho| differences, analyte-resampled twin intervals, leave-one-board-out
 python analysis_mmd_sensitivity.py  # MMD estimator and bandwidth sensitivity (reads data/Dataset)
+python analysis_ratio_form.py    # leave-one-batch-out on the primary dataset, test of the ratio form
 
 python make_figure1.py       # openness is blind        (Figure 1)
 python make_figure2.py       # DNR core results         (Figure 2)
@@ -55,7 +56,7 @@ python make_toc.py           # table-of-contents graphic
 
 The script names follow the order in which the analyses were written, not the
 figure order in the submitted manuscript. `make_figure4.py` produces Figure 3 and
-`make_figure3.py` produces Figure S1 of the Supporting Information.
+`make_figure3.py` produces Figure S1 of the supplementary material.
 
 Every script fixes the same seed (`SEED = 20260822`), reads from `results/` and
 writes to `results/`. The output files listed below ship at the repository root,
@@ -81,6 +82,7 @@ regenerate them with the analysis scripts.
 | `twin_onset.json` | timing of the mean response in the raw twin recordings (SI Section S1) |
 | `paired_bootstrap.json` | paired cluster bootstrap differences in \|rho\| (DNR vs d_drift, MMD ratio vs magnitude), twin intervals by resampling unit, leave-one-board-out correlations (SI Section S3) |
 | `mmd_sensitivity.json`, `mmd_sensitivity.csv` | MMD numerator and denominator per split under four estimator x bandwidth variants (SI Section S4) |
+| `ratio_form.json` | leave-one-batch-out correlations on the primary dataset; log-linear model with separate coefficients for d_drift and d_novel against the ratio model, on both datasets (SI Section S5) |
 
 ## Notes on method
 
@@ -110,6 +112,11 @@ regenerate them with the analysis scripts.
   bandwidth per split and with the biased estimator; no term is negative on any
   split under any variant, and the ratio's correlation rises under a common
   bandwidth.
+- Batch pairs share batches (batch 1 is the source of every Setting 1 pair), which
+  resampling batch pairs does not capture. `analysis_ratio_form.py` recomputes the
+  primary correlation with each batch excluded in turn, and tests the ratio form
+  by fitting a log-linear model with separate coefficients for `d_drift` and
+  `d_novel`: a ratio corresponds to equal and opposite coefficients.
 - Per-split DNR intervals re-fit the standardization, the shrunk covariance and
   the centroids on every bootstrap resample. Holding the metric fixed narrows
   the interval by a factor of 1.5 in median width.
