@@ -93,6 +93,13 @@ regenerate them with the analysis scripts.
   energy-distance variants are computed in parallel.
 - `d_novel` uses the unknown class **in the target batch**, so that drift
   compensation is able to affect it.
+- The twin files record sensor resistance, which falls on exposure to the four
+  reducing gases (`check_twin_units.py`), whereas the response in the drift
+  dataset rises. `extract_twin.py` therefore negates each trace before computing
+  the features, so that the transient features (EMA maximum over the rising
+  phase, minimum over the decaying phase) capture the transient as they do in the
+  drift dataset. Versions before 2.9 computed them on the un-negated trace, where
+  they captured little more than noise; all twin results were regenerated.
 - Twin-array features are cut at the valve events of the published acquisition
   protocol: 50 s of carrier air, 100 s of gas, 450 s of purging, so the baseline
   window is 0-45 s, the rising phase 50-150 s and the decaying phase 150-300 s.

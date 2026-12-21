@@ -105,29 +105,29 @@
   "twin_ratio_form": {
     "n_splits": 80,
     "ratio_model": {
-      "coef_log10_DNR": -0.736,
-      "R2": 0.529,
-      "heldout_rho": 0.733
+      "coef_log10_DNR": -0.8,
+      "R2": 0.695,
+      "heldout_rho": 0.876
     },
     "free_model": {
-      "coef_log10_d_drift": -0.765,
-      "coef_log10_d_novel": 0.622,
-      "coef_sum": -0.142,
-      "R2": 0.583,
-      "heldout_rho": 0.7,
+      "coef_log10_d_drift": -0.833,
+      "coef_log10_d_novel": 0.786,
+      "coef_sum": -0.047,
+      "R2": 0.699,
+      "heldout_rho": 0.874,
       "coef_sum_ci_by_cluster": {
         "cluster": [
-          -0.207,
-          -0.032
+          -0.123,
+          0.024
         ],
         "unknown": [
-          -0.42,
-          0.007
+          -0.169,
+          0.123
         ]
       },
       "coef_sum_ci_union": [
-        -0.42,
-        0.007
+        -0.169,
+        0.123
       ]
     },
     "heldout_unit": "cluster"

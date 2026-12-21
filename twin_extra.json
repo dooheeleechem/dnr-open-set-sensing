@@ -1,22 +1,22 @@
 {
-  "breakpoint_DNR": 0.6311902249969582,
+  "breakpoint_DNR": 0.566322405105242,
   "breakpoint_DNR_ci": [
-    0.515,
-    0.69
+    0.479,
+    0.658
   ],
-  "slope_left": 0.33108115827666995,
-  "slope_right": -1.1353006612814287,
-  "r2_gain": 0.34862335485057494,
-  "closed_set_cv_acc": 0.9859,
+  "slope_left": 0.05659785566273781,
+  "slope_right": -1.417363959162534,
+  "r2_gain": 0.4122902957934117,
+  "closed_set_cv_acc": 0.9953,
   "leave_one_board_out_acc": {
-    "B1": 0.975,
-    "B2": 0.9812,
-    "B3": 0.925,
-    "B4": 0.95,
-    "B5": 0.625
+    "B1": 0.9938,
+    "B2": 0.9875,
+    "B3": 0.9375,
+    "B4": 0.9125,
+    "B5": 0.9875
   },
-  "leave_one_board_out_mean": 0.8912,
-  "board_predictable_acc": 0.9953,
+  "leave_one_board_out_mean": 0.9638,
+  "board_predictable_acc": 0.9922,
   "n_recordings": 640,
   "n_features": 64
 }

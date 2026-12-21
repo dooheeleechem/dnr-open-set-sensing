@@ -34,16 +34,16 @@ for g,c,m in [("CO",RED,"o"),("Ethanol",ORANGE,"s"),("Ethylene",TEAL,"^"),("Meth
     s=t[t.unknown_name==g]
     a.scatter(s.DNR_maha,s.AUROC_maha,s=85,color=c,marker=m,alpha=0.85,
               edgecolor="white",lw=0.8,label=f"{g} withheld",zorder=3)
-a.set_xscale("log"); a.set_xlim(0.25,4.4); a.set_ylim(-0.03,1.21)
+a.set_xscale("log"); a.set_xlim(0.17,3.3); a.set_ylim(-0.03,1.27)
 BP=TX["breakpoint_DNR"]
 a.axvline(1,ymin=0.31,color=INK,ls="--",lw=1.8,zorder=2)      # clipped above the legend
 a.axvline(BP,ymin=0.31,color=ORANGE,ls="-.",lw=1.8,zorder=2)
 a.axhline(0.5,color=BROWN,ls=":",lw=1.8,zorder=2)
-a.text(BP*0.93,1.12,f"breakpoint ({BP:.2f})",fontsize=FS_AN-4,color=ORANGE,ha="right",va="center")
-a.text(1.06,1.12,"crossover (DNR = 1)",fontsize=FS_AN-4,color=INK,ha="left",va="center")
-a.text(4.3,0.52,"chance",fontsize=FS_AN-4,color=BROWN,ha="right",va="bottom")
+a.text(BP*0.93,1.19,f"breakpoint ({BP:.2f})",fontsize=FS_AN-4,color=ORANGE,ha="right",va="center")
+a.text(1.06,1.19,"crossover (DNR = 1)",fontsize=FS_AN-4,color=INK,ha="left",va="center")
+a.text(3.2,0.52,"chance",fontsize=FS_AN-4,color=BROWN,ha="right",va="bottom")
 a.set_yticks([0,0.2,0.4,0.6,0.8,1.0])
-a.set_xticks([0.3,0.5,1,2,4]); a.set_xticklabels(["0.3","0.5","1","2","4"])
+a.set_xticks([0.2,0.3,0.5,1,2,3]); a.set_xticklabels(["0.2","0.3","0.5","1","2","3"])
 a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 a.set_xlabel("DNR  (Mahalanobis, log scale)",fontsize=FS_AX)
 a.set_ylabel("Open-set AUROC",fontsize=FS_AX)

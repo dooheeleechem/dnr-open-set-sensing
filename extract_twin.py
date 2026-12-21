@@ -32,6 +32,14 @@ def ema(x, a):
 
 
 def features(t, X):
+    # The twin files record sensor resistance, which falls on exposure to these
+    # reducing gases, whereas the response in the primary dataset rises (its
+    # steady-state feature is positive). The traces are negated so that the
+    # response rises during exposure and the transient features (EMA maximum over
+    # the rising phase, minimum over the decaying phase) capture the transient as
+    # they do in the primary dataset. The steady-state features change only in
+    # sign, which standardization makes immaterial.
+    X = -np.asarray(X, dtype=np.float64)
     base = np.median(X[t < BASE_END], 0)
     rise = (t >= GAS_ON) & (t <= GAS_OFF)
     dec = (t > GAS_OFF) & (t <= DECAY_END)
