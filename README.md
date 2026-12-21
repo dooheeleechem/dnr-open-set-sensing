@@ -1,8 +1,8 @@
-# Drift-to-Novelty Ratio (DNR) for open-set evaluation in chemical sensing
+# Drift-to-Novelty Ratio (DNR) for open-set evaluation of gas sensor arrays
 
 Analysis code for the manuscript
 
-> **When Drift Outweighs Novelty: A Difficulty Axis for Open-Set Evaluation in Chemical Sensing**
+> **When Drift Outweighs Novelty: A Drift-to-Novelty Ratio for Open-Set Evaluation of Gas Sensor Arrays**
 > Seungmin Kang and Doo-Hee Lee
 
 The drift-to-novelty ratio places the displacement of a known class and the
@@ -41,6 +41,7 @@ python analysis_dnr_ci.py    # full-pipeline per-split DNR intervals (run repeat
 python analysis_conc.py      # concentration confounding control
 python extract_twin.py       # feature extraction from raw twin traces
 python check_twin_onset.py   # exposure timing check on all 640 raw twin recordings
+python check_twin_units.py   # recorded quantity is resistance: the signal falls under all four reducing gases
 python analysis_twin.py      # replication on 80 board-pair splits
 python analysis_twin_extra.py  # twin breakpoint and feature sanity checks
 python analysis_paired_boot.py   # paired |rho| differences, analyte-resampled twin intervals, leave-one-board-out
@@ -80,6 +81,7 @@ regenerate them with the analysis scripts.
 | `twin_analysis.json` | replication correlations with cluster bootstrap intervals |
 | `twin_extra.json` | twin breakpoint, closed-set and board-identification checks |
 | `twin_onset.json` | timing of the mean response in the raw twin recordings (SI Section S1) |
+| `twin_units.json` | direction of the raw twin signal under exposure, which identifies it as resistance (SI Section S1) |
 | `paired_bootstrap.json` | paired cluster bootstrap differences in \|rho\| (DNR vs d_drift, MMD ratio vs magnitude), twin intervals by resampling unit, leave-one-board-out correlations (SI Section S3) |
 | `mmd_sensitivity.json`, `mmd_sensitivity.csv` | MMD numerator and denominator per split under four estimator x bandwidth variants (SI Section S4) |
 | `ratio_form.json` | leave-one-batch-out correlations on the primary dataset; log-linear model with separate coefficients for d_drift and d_novel against the ratio model, on both datasets (SI Section S5) |

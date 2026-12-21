@@ -62,8 +62,8 @@ rows=[("DNR (Mahalanobis)","DNR_maha","DNR_maha"),
       ("$d_{\\mathrm{novel}}$ alone","d_novel_maha","d_novel")]
 y=np.arange(len(rows)); h=0.36
 series={}
-for off,col,src,lb in [(-h/2,RED,"drift","Drift dataset (n = 95)"),
-                       (+h/2,TEAL,"twin","Twin dataset (n = 80)")]:
+for off,col,src,lb in [(-h/2,RED,"drift","Drift (n = 95)"),
+                       (+h/2,TEAL,"twin","Twin (n = 80)")]:
     vs,lo_,hi_=[],[],[]
     for _,kd,kt in rows:
         r = EX["Mahalanobis"][kd] if src=="drift" else TW["correlations"][f"{kt}|maha"]
@@ -80,10 +80,13 @@ for i in range(len(rows)):
 a.axvline(0,color=INK,lw=1.2,zorder=2)
 a.set_yticks(y); a.set_yticklabels([r[0] for r in rows],fontsize=FS_TK-1)
 a.set_xlim(-2.12,1.45); a.set_ylim(5.05,-0.85)
-a.set_xticks([-2,-1.5,-1,-0.5,0,0.5,1])
+# correlation axis drawn only over its meaningful range, -1 to 1; the value labels sit to its left
+a.set_xticks([-1,-0.5,0,0.5,1]); a.spines["bottom"].set_bounds(-1,1)
 a.set_xlabel("Spearman $\\rho$ with open-set AUROC\n(cluster bootstrap CI)",fontsize=FS_AX)
 a.set_title("The ratio ranks above either magnitude\non both datasets",fontsize=FS_AX,pad=6)
-a.legend(fontsize=FS_LG-4,loc="upper right",frameon=False)
+# legend to the right of zero, clear of the bars, which all point left in these rows
+a.legend(fontsize=FS_LG-4,loc="upper left",bbox_to_anchor=(0.06,-0.85),
+         bbox_transform=a.transData,frameon=False,borderaxespad=0)
 
 # ---------------- (C) detector specificity ----------------
 a=ax[1,0]; style(a)
@@ -107,7 +110,7 @@ a.set_xticks(x); a.set_xticklabels([d[0] for d in dets])
 a.set_ylim(-1.25,1.18)
 a.set_ylabel("Spearman $\\rho$  (DNR vs AUROC)",fontsize=FS_AX)
 a.set_xlabel("Novelty score",fontsize=FS_AX)
-a.set_title("DNR predicts distance-based scores;\nconfidence moves the other way",
+a.set_title("DNR tracks centroid and 5-NN scores;\nconfidence moves the other way",
             fontsize=FS_AX,pad=6)
 a.legend(fontsize=FS_LG-3,loc="upper left",frameon=False)
 
@@ -126,7 +129,7 @@ for i,b in enumerate(bars):
 a.set_yticks(yy); a.set_yticklabels([b[0] for b in bars],fontsize=FS_TK-1)
 a.set_ylim(5.7,-0.7); a.set_xlim(0,1.15)
 a.set_xlabel("|Spearman $\\rho$| between DNR\nand open-set AUROC",fontsize=FS_AX)
-a.set_title("Concentration does not account\nfor the association",fontsize=FS_AX,pad=6)
+a.set_title("The association persists after\nconcentration adjustment",fontsize=FS_AX,pad=6)
 
 for s,a_ in zip(["(a)","(b)","(c)","(d)"],[ax[0,0],ax[0,1],ax[1,0],ax[1,1]]): lab(a_,s)
 # Figure 3 in the submitted manuscript

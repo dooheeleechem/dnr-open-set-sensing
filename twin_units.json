@@ -1,0 +1,26 @@
+{
+  "n_recordings": 640,
+  "n_recordings_with_falling_median_signal": 639,
+  "by_gas": {
+    "CO": {
+      "n": 160,
+      "median_relative_change": -0.092,
+      "fraction_of_recordings_with_all_sensors_falling": 0.975
+    },
+    "Ea": {
+      "n": 160,
+      "median_relative_change": -0.353,
+      "fraction_of_recordings_with_all_sensors_falling": 0.812
+    },
+    "Ey": {
+      "n": 160,
+      "median_relative_change": -0.34,
+      "fraction_of_recordings_with_all_sensors_falling": 1.0
+    },
+    "Me": {
+      "n": 160,
+      "median_relative_change": -0.554,
+      "fraction_of_recordings_with_all_sensors_falling": 0.988
+    }
+  }
+}

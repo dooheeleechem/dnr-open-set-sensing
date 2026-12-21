@@ -74,8 +74,8 @@ a.set_ylim(-0.65,9.55)
 a.set_xlim(0,1.30); a.set_xlabel("|Spearman $\\rho$| with open-set AUROC\n(cluster bootstrap CI)",
                                  fontsize=FS_AX)
 a.axvspan(0,0.40,color=GREY,alpha=0.07,zorder=1)
-a.text(0.02,9.25,"all magnitude-only measures lie in the shaded strip",fontsize=FS_AN-2,color=GREY,ha="left",va="center")
-a.set_title("Ratios predict;\ndomain-shift magnitudes predict less",fontsize=FS_AX,pad=6)
+a.text(0.02,9.25,"magnitude-only point estimates lie in the shaded strip",fontsize=FS_AN-2,color=GREY,ha="left",va="center")
+a.set_title("Ratios track performance;\ndomain-shift magnitudes track it weakly",fontsize=FS_AX,pad=6)
 
 # (C) DNR band vs AUROC
 a=ax[1,0]; style(a)
